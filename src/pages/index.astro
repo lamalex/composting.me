@@ -6,13 +6,14 @@ import WhatItIs from "../components/WhatItIs.astro";
 import TheProcess from "../components/TheProcess.astro";
 import WhyThisPath from "../components/WhyThisPath.astro";
 import Availability from "../components/Availability.astro";
+import TakeAction from "../components/TakeAction.astro";
 import FAQ from "../components/FAQ.astro";
 import SiteFooter from "../components/SiteFooter.astro";
 ---
 
 <BaseLayout
   title="Composting.me — A Natural Return to the Earth"
-  description="Learn about human composting, a gentle and sustainable alternative to burial and cremation. Find out if it's available in your state and explore this meaningful end-of-life option."
+  description="Learn about human composting, a gentle and sustainable alternative to burial and cremation. Find out if it's available in your state, and learn how to help legalize it."
 >
   <SiteHeader slot="header" />
 
@@ -33,6 +34,12 @@ import SiteFooter from "../components/SiteFooter.astro";
   <WhyThisPath />
 
   <Availability />
+
+  <div class="leaf-divider" aria-hidden="true">
+    <div class="leaf-divider-icon"></div>
+  </div>
+
+  <TakeAction />
 
   <FAQ />
 

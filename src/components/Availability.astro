@@ -70,10 +70,9 @@ const notLegalStates = usStates.filter((s) => s.status !== "legal");
         }
       </div>
       <p class="map-note">
-        Legislation is evolving. States across the country are actively
-        considering bills to permit natural organic reduction. If your state
-        isn't listed, contacting your state representatives can help move
-        things forward.
+        Every state on this list started with zero legal framework. Washington
+        passed the first law in 2019; since then, thirteen more have followed.
+        If your state isn't listed yet, <a href="#take-action">you can help change that</a>.
       </p>
     </div>
   </div>
@@ -133,17 +132,36 @@ const notLegalStates = usStates.filter((s) => s.status !== "legal");
     } else if (isPending) {
       html += `
         <p class="result-action">
-          Legislation is currently being considered. You may want to follow the
-          progress and reach out to your representatives to show your support.
+          Legislation is actively being considered in ${location.name}. Your voice
+          matters right now — lawmakers are more likely to act when they hear
+          directly from constituents.
         </p>
+        <div class="result-advocacy">
+          <h5>What you can do today</h5>
+          <ul>
+            <li><strong>Contact your state legislators.</strong> A short, personal message explaining why this matters to you is one of the most effective tools. <a href="https://openstates.org/find_your_legislator/" target="_blank" rel="noopener noreferrer">Find your legislators here.</a></li>
+            <li><strong>Connect with local advocates.</strong> Organizations like the <a href="https://recompose.life/advocacy" target="_blank" rel="noopener noreferrer">Recompose advocacy network</a> and the <a href="https://www.greenburialcouncil.org" target="_blank" rel="noopener noreferrer">Green Burial Council</a> track pending bills and coordinate supporter outreach.</li>
+            <li><strong>Share your support publicly.</strong> Testify at hearings, write letters to the editor, or talk to friends and family. Visibility shifts the conversation.</li>
+          </ul>
+        </div>
+        <a href="#take-action" class="result-cta btn btn--primary">See the full advocacy guide &darr;</a>
       `;
     } else {
       html += `
         <p class="result-action">
-          Human composting is not yet permitted in ${location.name}. However, some
-          providers in neighboring states may be able to help. You can also
-          contact your state representatives to express interest in this option.
+          Human composting is not yet permitted in ${location.name}, but that can change.
+          Fourteen states have legalized it since 2019 — every one of them started
+          exactly where ${location.name} is now.
         </p>
+        <div class="result-advocacy">
+          <h5>How to help bring it to ${location.name}</h5>
+          <ul>
+            <li><strong>Contact your state legislators.</strong> Let them know this option matters to you. Even a short email makes a difference. <a href="https://openstates.org/find_your_legislator/" target="_blank" rel="noopener noreferrer">Find your legislators.</a></li>
+            <li><strong>Look for existing efforts.</strong> Search for natural organic reduction or green burial advocacy groups in ${location.name}. If none exist, you might be the person to start one.</li>
+            <li><strong>Cross-state services may be available.</strong> Some providers in neighboring legal states can work with families across state lines while you advocate for local access.</li>
+          </ul>
+        </div>
+        <a href="#take-action" class="result-cta btn btn--primary">See the full advocacy guide &darr;</a>
       `;
     }
 
@@ -357,6 +375,53 @@ const notLegalStates = usStates.filter((s) => s.status !== "legal");
     font-size: 0.9375rem;
     color: var(--color-text-soft);
     line-height: 1.6;
+  }
+
+  :global(.result-advocacy) {
+    margin-top: var(--space-md);
+    padding-top: var(--space-md);
+    border-top: 1px solid var(--color-border);
+  }
+
+  :global(.result-advocacy h5) {
+    font-family: var(--font-ui);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-bark);
+    margin-bottom: var(--space-sm);
+  }
+
+  :global(.result-advocacy ul) {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-sm);
+  }
+
+  :global(.result-advocacy li) {
+    font-size: 0.875rem;
+    color: var(--color-text-soft);
+    line-height: 1.6;
+    padding-left: 1.25rem;
+    position: relative;
+  }
+
+  :global(.result-advocacy li::before) {
+    content: "\2022";
+    position: absolute;
+    left: 0;
+    color: var(--color-sage);
+    font-weight: bold;
+  }
+
+  :global(.result-advocacy a) {
+    color: var(--color-accent);
+    font-weight: 500;
+  }
+
+  :global(.result-cta) {
+    margin-top: var(--space-lg);
+    display: inline-flex;
   }
 
   /* Legal states grid */

@@ -268,6 +268,30 @@ function trackCTAClicks() {
   });
 }
 
+function trackAdvocacyClicks() {
+  // Track clicks on advocacy links in the Take Action section
+  // and in the result cards from the Availability checker.
+  // Uses event delegation since result cards are rendered dynamically.
+  document.addEventListener("click", (e) => {
+    const link = (e.target as HTMLElement).closest("a[href]") as HTMLAnchorElement | null;
+    if (!link) return;
+
+    const inTakeAction = link.closest("#take-action");
+    const inResultAdvocacy = link.closest(".result-advocacy");
+    if (!inTakeAction && !inResultAdvocacy) return;
+
+    // Don't double-count internal anchor links (already tracked as cta_click)
+    if (link.hostname === window.location.hostname) return;
+
+    track("advocacy_click", {
+      url: link.href,
+      linkText: link.textContent?.trim().slice(0, 100) || "",
+      section: inTakeAction ? "take-action" : "availability-result",
+      timeOnPage: Math.round(performance.now() / 1000),
+    });
+  });
+}
+
 function setupFlush() {
   // Flush on page hide (covers tab close, navigation, mobile backgrounding)
   document.addEventListener("visibilitychange", () => {
@@ -297,6 +321,7 @@ export function initAnalytics() {
     trackStateChecker();
     trackFAQInteractions();
     trackCTAClicks();
+    trackAdvocacyClicks();
     setupFlush();
   } catch (err) {
     // Analytics should never break the site
