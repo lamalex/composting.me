@@ -1,0 +1,226 @@
+---
+
+---
+
+<footer class="site-footer">
+  <!-- Roots growing from content into footer -->
+  <div class="footer-roots" aria-hidden="true">
+    <div class="root-line root-line--1"></div>
+    <div class="root-line root-line--2"></div>
+    <div class="root-line root-line--3"></div>
+    <div class="root-line root-line--4"></div>
+    <div class="root-line root-line--5"></div>
+  </div>
+
+  <div class="container">
+    <div class="footer-message">
+      <div class="leaf-divider" aria-hidden="true">
+        <div class="leaf-divider-icon"></div>
+      </div>
+      <p class="footer-closing">
+        Wherever you are in this journey — whether you're planning ahead for
+        yourself or guiding someone you love — know that asking these
+        questions is an act of care. Take your time. There is no rush.
+      </p>
+    </div>
+
+    <div class="footer-resources">
+      <h3>Resources to continue exploring</h3>
+      <ul class="resources-list" role="list">
+        <li>
+          <a href="https://recompose.life" target="_blank" rel="noopener noreferrer">
+            Recompose
+          </a>
+          <span class="resource-desc">The first human composting facility, based in Washington state</span>
+        </li>
+        <li>
+          <a href="https://returnhome.com" target="_blank" rel="noopener noreferrer">
+            Return Home
+          </a>
+          <span class="resource-desc">A terramation provider serving multiple states</span>
+        </li>
+        <li>
+          <a href="https://earthfuneral.com" target="_blank" rel="noopener noreferrer">
+            Earth Funeral
+          </a>
+          <span class="resource-desc">A human composting provider focused on natural organic reduction</span>
+        </li>
+        <li>
+          <a href="https://www.homefuneralalliance.org" target="_blank" rel="noopener noreferrer">
+            National Home Funeral Alliance
+          </a>
+          <span class="resource-desc">Education and advocacy for family-led funeral care</span>
+        </li>
+        <li>
+          <a href="https://www.greenburialcouncil.org" target="_blank" rel="noopener noreferrer">
+            Green Burial Council
+          </a>
+          <span class="resource-desc">Certification and education for environmentally sustainable death care</span>
+        </li>
+      </ul>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="footer-brand">
+        <div class="footer-logo-mark" aria-hidden="true"></div>
+        <span>composting.me</span>
+      </div>
+      <p class="footer-legal">
+        This website is for informational purposes only and does not constitute
+        legal, medical, or professional advice. Laws regarding human composting
+        vary by jurisdiction and are subject to change. Please consult with
+        local authorities and licensed providers for the most current
+        information.
+      </p>
+      <p class="footer-copyright">
+        &copy; {new Date().getFullYear()} composting.me
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    position: relative;
+    background-color: var(--color-parchment);
+    border-top: 1px solid var(--color-border);
+    padding-block: var(--space-3xl);
+    overflow: hidden;
+  }
+
+  /* Root network growing down from content */
+  .footer-roots {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 120px;
+    pointer-events: none;
+  }
+
+  .root-line {
+    position: absolute;
+    top: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--color-sand), transparent);
+    opacity: 0.4;
+  }
+
+  .root-line--1 { left: 20%; height: 90px; transform: rotate(3deg); }
+  .root-line--2 { left: 35%; height: 60px; transform: rotate(-2deg); }
+  .root-line--3 { left: 50%; height: 110px; }
+  .root-line--4 { left: 65%; height: 75px; transform: rotate(4deg); }
+  .root-line--5 { left: 80%; height: 50px; transform: rotate(-3deg); }
+
+  .footer-message {
+    text-align: center;
+    margin-bottom: var(--space-3xl);
+  }
+
+  .footer-closing {
+    font-size: 1.1875rem;
+    color: var(--color-text-soft);
+    line-height: 1.8;
+    max-width: 34rem;
+    margin-inline: auto;
+    font-style: italic;
+  }
+
+  .footer-resources {
+    max-width: 32rem;
+    margin-inline: auto;
+    margin-bottom: var(--space-3xl);
+  }
+
+  .footer-resources h3 {
+    font-size: 1.125rem;
+    color: var(--color-bark);
+    margin-bottom: var(--space-lg);
+    text-align: center;
+  }
+
+  .resources-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+  }
+
+  .resources-list li {
+    padding: var(--space-md) var(--space-lg);
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    transition: box-shadow var(--duration-normal) var(--ease-gentle),
+      transform var(--duration-normal) var(--ease-gentle);
+  }
+
+  .resources-list li:hover {
+    box-shadow: 0 4px 16px rgba(61, 43, 31, 0.06);
+    transform: translateY(-1px);
+  }
+
+  .resources-list a {
+    font-family: var(--font-ui);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    display: block;
+    margin-bottom: var(--space-xs);
+  }
+
+  .resource-desc {
+    font-family: var(--font-ui);
+    font-size: 0.8125rem;
+    color: var(--color-text-muted);
+    display: block;
+  }
+
+  .footer-bottom {
+    text-align: center;
+    border-top: 1px solid var(--color-border);
+    padding-top: var(--space-xl);
+  }
+
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-sm);
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    color: var(--color-bark);
+    margin-bottom: var(--space-md);
+  }
+
+  /* CSS leaf logo mark */
+  .footer-logo-mark {
+    width: 18px;
+    height: 18px;
+    position: relative;
+  }
+
+  .footer-logo-mark::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, var(--color-fern), var(--color-moss));
+    border-radius: 0 50% 0 50%;
+    opacity: 0.5;
+  }
+
+  .footer-legal {
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    max-width: 36rem;
+    margin-inline: auto;
+    margin-bottom: var(--space-md);
+  }
+
+  .footer-copyright {
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    color: var(--color-text-muted);
+  }
+</style>

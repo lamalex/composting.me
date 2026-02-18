@@ -1,0 +1,415 @@
+---
+import { usStates, canadianProvinces, getStatusLabel } from "../data/legality";
+
+const legalStates = usStates.filter((s) => s.status === "legal");
+const notLegalStates = usStates.filter((s) => s.status !== "legal");
+---
+
+<section id="availability" class="section section--green avail-section">
+  <div class="avail-bg" aria-hidden="true">
+    <div class="avail-topo avail-topo--1"></div>
+    <div class="avail-topo avail-topo--2"></div>
+    <div class="avail-topo avail-topo--3"></div>
+    <div class="avail-dot-field">
+      <span class="avail-dot" style="top:12%;left:8%"></span>
+      <span class="avail-dot" style="top:25%;left:85%"></span>
+      <span class="avail-dot" style="top:60%;left:15%"></span>
+      <span class="avail-dot" style="top:75%;left:90%"></span>
+      <span class="avail-dot" style="top:40%;left:50%"></span>
+      <span class="avail-dot" style="top:88%;left:35%"></span>
+    </div>
+  </div>
+  <div class="container container--narrow">
+    <div class="section-header text-center">
+      <h2>Is it available where you live?</h2>
+      <p class="section-subtitle">
+        Human composting is legal and growing in the United States, but
+        availability varies by state. Select your state below to learn more.
+      </p>
+    </div>
+
+    <div class="checker">
+      <div class="checker-input-group">
+        <label for="state-select" class="checker-label">Find your state or province</label>
+        <div class="checker-row">
+          <select id="state-select" class="checker-select" aria-describedby="checker-result">
+            <option value="">Choose a location...</option>
+            <optgroup label="United States">
+              {usStates.map((state) => (
+                <option value={`us-${state.abbreviation}`}>{state.name}</option>
+              ))}
+            </optgroup>
+            <optgroup label="Canada">
+              {canadianProvinces.map((province) => (
+                <option value={`ca-${province.abbreviation}`}>{province.name}</option>
+              ))}
+            </optgroup>
+          </select>
+        </div>
+      </div>
+
+      <div id="checker-result" class="checker-result" role="region" aria-live="polite">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+
+    <div class="map-overview">
+      <h3 class="map-title">States where human composting is legal</h3>
+      <div class="legal-states-grid">
+        {
+          legalStates
+            .sort((a, b) => (a.year ?? 9999) - (b.year ?? 9999))
+            .map((state) => (
+              <div class="legal-state-card">
+                <span class="legal-state-name">{state.name}</span>
+                {state.year && (
+                  <span class="legal-state-year">Since {state.year}</span>
+                )}
+              </div>
+            ))
+        }
+      </div>
+      <p class="map-note">
+        Legislation is evolving. States across the country are actively
+        considering bills to permit natural organic reduction. If your state
+        isn't listed, contacting your state representatives can help move
+        things forward.
+      </p>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ usStates, canadianProvinces }}>
+  const select = document.getElementById("state-select");
+  const result = document.getElementById("checker-result");
+
+  function renderResult(location) {
+    if (!location) {
+      result.innerHTML = "";
+      return;
+    }
+
+    const statusClass = {
+      legal: "result--legal",
+      pending: "result--pending",
+      not_legal: "result--not-legal",
+    };
+
+    const statusLabels = {
+      legal: "Legal",
+      pending: "Legislation Pending",
+      not_legal: "Not Yet Legal",
+    };
+
+    const statusEmoji = {
+      legal: "&#x2714;",
+      pending: "&#x23F3;",
+      not_legal: "&#x2014;",
+    };
+
+    const isLegal = location.status === "legal";
+    const isPending = location.status === "pending";
+
+    let html = `
+      <div class="result-card ${statusClass[location.status]}">
+        <div class="result-status">
+          <span class="result-emoji">${statusEmoji[location.status]}</span>
+          <span class="result-label">${statusLabels[location.status]}</span>
+        </div>
+        <h4 class="result-name">${location.name}</h4>
+    `;
+
+    if (location.notes) {
+      html += `<p class="result-notes">${location.notes}</p>`;
+    }
+
+    if (isLegal) {
+      html += `
+        <p class="result-action">
+          Human composting is a legal option in ${location.name}. You can begin
+          exploring providers and making plans.
+        </p>
+      `;
+    } else if (isPending) {
+      html += `
+        <p class="result-action">
+          Legislation is currently being considered. You may want to follow the
+          progress and reach out to your representatives to show your support.
+        </p>
+      `;
+    } else {
+      html += `
+        <p class="result-action">
+          Human composting is not yet permitted in ${location.name}. However, some
+          providers in neighboring states may be able to help. You can also
+          contact your state representatives to express interest in this option.
+        </p>
+      `;
+    }
+
+    html += `</div>`;
+    result.innerHTML = html;
+  }
+
+  select?.addEventListener("change", (e) => {
+    const value = e.target.value;
+    if (!value) {
+      renderResult(null);
+      return;
+    }
+
+    const [country, abbr] = value.split("-");
+    let location;
+
+    if (country === "us") {
+      location = usStates.find((s) => s.abbreviation === abbr);
+    } else {
+      location = canadianProvinces.find((p) => p.abbreviation === abbr);
+    }
+
+    renderResult(location || null);
+  });
+</script>
+
+<style>
+  .avail-section {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .avail-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  /* Topographic contour lines — map-like feel */
+  .avail-topo {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid rgba(122, 158, 109, 0.1);
+  }
+
+  .avail-topo--1 {
+    width: 600px;
+    height: 400px;
+    top: -100px;
+    left: -150px;
+    border-radius: 40% 60% 55% 45% / 50% 40% 60% 50%;
+  }
+
+  .avail-topo--2 {
+    width: 450px;
+    height: 350px;
+    top: -50px;
+    left: -100px;
+    border-radius: 45% 55% 50% 50% / 55% 45% 55% 45%;
+    border-color: rgba(122, 158, 109, 0.06);
+  }
+
+  .avail-topo--3 {
+    width: 500px;
+    height: 300px;
+    bottom: -60px;
+    right: -120px;
+    border-radius: 50% 50% 45% 55% / 40% 60% 40% 60%;
+    border-color: rgba(196, 163, 90, 0.06);
+  }
+
+  /* Scattered dots — like map markers */
+  .avail-dot {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(122, 158, 109, 0.12);
+  }
+
+  .section-header {
+    margin-bottom: var(--space-2xl);
+  }
+
+  .section-header h2 {
+    margin-bottom: var(--space-lg);
+  }
+
+  .section-subtitle {
+    color: var(--color-text-soft);
+    font-size: 1.125rem;
+    line-height: 1.8;
+    max-width: 34rem;
+    margin-inline: auto;
+  }
+
+  .checker {
+    max-width: 32rem;
+    margin-inline: auto;
+    margin-bottom: var(--space-3xl);
+  }
+
+  .checker-label {
+    display: block;
+    font-family: var(--font-ui);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-text-soft);
+    margin-bottom: var(--space-sm);
+  }
+
+  .checker-row {
+    display: flex;
+    gap: var(--space-sm);
+  }
+
+  .checker-select {
+    flex: 1;
+    padding: 0.75rem 1rem;
+    font-family: var(--font-ui);
+    font-size: 1rem;
+    color: var(--color-text);
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    appearance: auto;
+    cursor: pointer;
+    transition: border-color var(--duration-normal) var(--ease-gentle);
+  }
+
+  .checker-select:focus {
+    outline: none;
+    border-color: var(--color-accent);
+    box-shadow: 0 0 0 3px rgba(74, 124, 52, 0.15);
+  }
+
+  .checker-result {
+    margin-top: var(--space-lg);
+  }
+
+  /* Result card styles injected via JS need global scoping */
+  :global(.result-card) {
+    padding: var(--space-xl);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    background-color: var(--color-white);
+  }
+
+  :global(.result--legal) {
+    border-color: var(--color-sage);
+    background-color: rgba(212, 229, 203, 0.3);
+  }
+
+  :global(.result--pending) {
+    border-color: var(--color-golden);
+    background-color: rgba(196, 163, 90, 0.08);
+  }
+
+  :global(.result--not-legal) {
+    border-color: var(--color-sand);
+  }
+
+  :global(.result-status) {
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    margin-bottom: var(--space-sm);
+  }
+
+  :global(.result-emoji) {
+    font-size: 1.125rem;
+  }
+
+  :global(.result-label) {
+    font-family: var(--font-ui);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  :global(.result--legal .result-label) {
+    color: var(--color-forest);
+  }
+
+  :global(.result--pending .result-label) {
+    color: var(--color-golden);
+  }
+
+  :global(.result--not-legal .result-label) {
+    color: var(--color-text-muted);
+  }
+
+  :global(.result-name) {
+    font-family: var(--font-heading);
+    font-size: 1.25rem;
+    color: var(--color-bark);
+    margin-bottom: var(--space-sm);
+    font-weight: 400;
+  }
+
+  :global(.result-notes) {
+    font-size: 0.9375rem;
+    color: var(--color-text-soft);
+    line-height: 1.6;
+    margin-bottom: var(--space-sm);
+  }
+
+  :global(.result-action) {
+    font-size: 0.9375rem;
+    color: var(--color-text-soft);
+    line-height: 1.6;
+  }
+
+  /* Legal states grid */
+  .map-overview {
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: var(--space-xl);
+  }
+
+  .map-title {
+    font-size: 1.125rem;
+    color: var(--color-bark);
+    margin-bottom: var(--space-lg);
+    text-align: center;
+  }
+
+  .legal-states-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+    gap: var(--space-sm);
+    margin-bottom: var(--space-lg);
+  }
+
+  .legal-state-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-sm) var(--space-md);
+    background-color: rgba(212, 229, 203, 0.25);
+    border-radius: var(--radius-sm);
+    border: 1px solid rgba(122, 158, 109, 0.2);
+  }
+
+  .legal-state-name {
+    font-family: var(--font-ui);
+    font-size: 0.875rem;
+    color: var(--color-forest);
+    font-weight: 500;
+  }
+
+  .legal-state-year {
+    font-family: var(--font-ui);
+    font-size: 0.75rem;
+    color: var(--color-sage);
+  }
+
+  .map-note {
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+    max-width: 36rem;
+    margin-inline: auto;
+  }
+</style>

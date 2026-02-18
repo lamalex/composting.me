@@ -1,0 +1,382 @@
+---
+
+---
+
+<section id="the-process" class="section section--warm process-section">
+  <div class="process-bg" aria-hidden="true">
+    <div class="process-bg-texture"></div>
+  </div>
+
+  <div class="container container--narrow">
+    <div class="section-header text-center">
+      <h2>How the process works</h2>
+      <p class="section-subtitle">
+        Every step is carried out with care, intention, and respect. Here is
+        what you can expect.
+      </p>
+    </div>
+
+    <ol class="process-steps" role="list">
+      <li class="process-step">
+        <div class="step-marker" aria-hidden="true">
+          <span class="step-number">1</span>
+          <div class="step-glyph step-glyph--seed">
+            <span class="seed"></span>
+          </div>
+        </div>
+        <div class="step-content">
+          <h3>Preparation and gathering</h3>
+          <p>
+            The body is brought to the facility and placed in a specially
+            designed vessel. Family and loved ones are often invited to
+            participate in laying-in ceremonies — placing flowers, writing
+            notes, or simply being present to say goodbye.
+          </p>
+        </div>
+      </li>
+
+      <li class="process-step">
+        <div class="step-marker" aria-hidden="true">
+          <span class="step-number">2</span>
+          <div class="step-glyph step-glyph--roots">
+            <span class="root root--1"></span>
+            <span class="root root--2"></span>
+            <span class="root root--3"></span>
+          </div>
+        </div>
+        <div class="step-content">
+          <h3>The vessel is filled</h3>
+          <p>
+            The body is surrounded by carefully chosen organic materials —
+            wood chips, straw, and alfalfa. These natural materials create
+            the conditions for microbial activity, much like a forest floor
+            after autumn.
+          </p>
+        </div>
+      </li>
+
+      <li class="process-step">
+        <div class="step-marker" aria-hidden="true">
+          <span class="step-number">3</span>
+          <div class="step-glyph step-glyph--warmth">
+            <span class="warmth-ring warmth-ring--1"></span>
+            <span class="warmth-ring warmth-ring--2"></span>
+            <span class="warmth-ring warmth-ring--3"></span>
+          </div>
+        </div>
+        <div class="step-content">
+          <h3>Natural transformation</h3>
+          <p>
+            Over 30 to 60 days, thermophilic microbes naturally break down
+            the body. The vessel is gently aerated and monitored. Temperatures
+            rise to above 131&deg;F (55&deg;C), ensuring the process is
+            thorough and safe. No chemicals are added — nature does this work
+            on its own.
+          </p>
+        </div>
+      </li>
+
+      <li class="process-step">
+        <div class="step-marker" aria-hidden="true">
+          <span class="step-number">4</span>
+          <div class="step-glyph step-glyph--soil">
+            <span class="soil-dot soil-dot--1"></span>
+            <span class="soil-dot soil-dot--2"></span>
+            <span class="soil-dot soil-dot--3"></span>
+            <span class="soil-dot soil-dot--4"></span>
+            <span class="soil-dot soil-dot--5"></span>
+          </div>
+        </div>
+        <div class="step-content">
+          <h3>Curing and testing</h3>
+          <p>
+            The resulting soil is moved to a curing space, where it rests for
+            several more weeks. It is screened for any non-organic materials
+            and tested to ensure it meets safety and quality standards.
+          </p>
+        </div>
+      </li>
+
+      <li class="process-step">
+        <div class="step-marker" aria-hidden="true">
+          <span class="step-number">5</span>
+          <div class="step-glyph step-glyph--sprout">
+            <span class="sprout-stem"></span>
+            <span class="sprout-leaf sprout-leaf--left"></span>
+            <span class="sprout-leaf sprout-leaf--right"></span>
+          </div>
+        </div>
+        <div class="step-content">
+          <h3>Soil is returned to you</h3>
+          <p>
+            About one cubic yard of nutrient-rich soil is given to the family.
+            Many choose to use it to plant a memorial tree, nourish a garden,
+            or return it to a landscape that held personal meaning. Whatever
+            is not claimed can be donated to conservation land.
+          </p>
+        </div>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<style>
+  .process-section {
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Background texture — fine organic grain */
+  .process-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .process-bg-texture {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(ellipse at 10% 20%, rgba(168, 196, 154, 0.06) 0%, transparent 40%),
+      radial-gradient(ellipse at 90% 80%, rgba(196, 163, 90, 0.05) 0%, transparent 35%),
+      radial-gradient(circle at 50% 50%, rgba(212, 197, 178, 0.03) 0%, transparent 50%);
+  }
+
+  .section-header {
+    margin-bottom: var(--space-2xl);
+  }
+
+  .section-header h2 {
+    margin-bottom: var(--space-lg);
+  }
+
+  .section-subtitle {
+    color: var(--color-text-soft);
+    font-size: 1.125rem;
+    line-height: 1.8;
+    max-width: 32rem;
+    margin-inline: auto;
+  }
+
+  .process-steps {
+    list-style: none;
+    position: relative;
+  }
+
+  /* Timeline line — gradient that evolves from earth to green */
+  .process-steps::before {
+    content: "";
+    position: absolute;
+    left: 19px;
+    top: 2.5rem;
+    bottom: 2.5rem;
+    width: 2px;
+    background: linear-gradient(
+      to bottom,
+      var(--color-sand) 0%,
+      var(--color-clay) 20%,
+      var(--color-sage) 50%,
+      var(--color-fern) 80%,
+      var(--color-moss) 100%
+    );
+    border-radius: 1px;
+  }
+
+  .process-step {
+    display: flex;
+    gap: var(--space-xl);
+    padding-bottom: var(--space-xl);
+    position: relative;
+  }
+
+  .process-step:last-child {
+    padding-bottom: 0;
+  }
+
+  /* Step marker with glyph */
+  .step-marker {
+    flex-shrink: 0;
+    width: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-sm);
+  }
+
+  .step-number {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--color-white);
+    border: 2px solid var(--color-sage);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-ui);
+    font-size: 0.875rem;
+    color: var(--color-moss);
+    font-weight: 600;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Growing step markers — color evolves */
+  .process-step:nth-child(1) .step-number { border-color: var(--color-sand); color: var(--color-clay); }
+  .process-step:nth-child(2) .step-number { border-color: var(--color-clay); color: var(--color-loam); }
+  .process-step:nth-child(3) .step-number { border-color: var(--color-sage); color: var(--color-moss); }
+  .process-step:nth-child(4) .step-number { border-color: var(--color-fern); color: var(--color-sage); }
+  .process-step:nth-child(5) .step-number { border-color: var(--color-moss); color: var(--color-forest); background-color: var(--color-mist); }
+
+  /* ---- Step glyphs: CSS micro-illustrations ---- */
+  .step-glyph {
+    position: relative;
+    width: 30px;
+    height: 30px;
+    margin-top: var(--space-xs);
+  }
+
+  /* 1. Seed */
+  .seed {
+    position: absolute;
+    width: 10px;
+    height: 12px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--color-clay);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    opacity: 0.5;
+  }
+
+  /* 2. Roots reaching down */
+  .step-glyph--roots {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+  }
+
+  .root {
+    position: absolute;
+    background: var(--color-clay);
+    border-radius: 0 0 2px 2px;
+    opacity: 0.35;
+  }
+
+  .root--1 { width: 2px; height: 16px; left: 50%; top: 2px; transform: translateX(-50%); }
+  .root--2 { width: 2px; height: 12px; left: 35%; top: 8px; transform: rotate(-20deg); }
+  .root--3 { width: 2px; height: 10px; left: 62%; top: 10px; transform: rotate(15deg); }
+
+  /* 3. Warmth rings (heat rising) */
+  .step-glyph--warmth {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .warmth-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1.5px solid var(--color-golden);
+  }
+
+  .warmth-ring--1 { width: 10px; height: 10px; opacity: 0.5; }
+  .warmth-ring--2 { width: 18px; height: 18px; opacity: 0.3; }
+  .warmth-ring--3 { width: 26px; height: 26px; opacity: 0.15; }
+
+  /* 4. Soil particles */
+  .step-glyph--soil {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .soil-dot {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--color-bark);
+  }
+
+  .soil-dot--1 { width: 5px; height: 5px; top: 6px; left: 8px; opacity: 0.4; }
+  .soil-dot--2 { width: 3px; height: 3px; top: 12px; left: 16px; opacity: 0.3; }
+  .soil-dot--3 { width: 6px; height: 6px; top: 16px; left: 6px; opacity: 0.25; }
+  .soil-dot--4 { width: 4px; height: 4px; top: 8px; left: 22px; opacity: 0.35; }
+  .soil-dot--5 { width: 4px; height: 4px; top: 20px; left: 18px; opacity: 0.2; }
+
+  /* 5. Sprout — life emerging */
+  .step-glyph--sprout {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+
+  .sprout-stem {
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 2px;
+    height: 18px;
+    background: linear-gradient(to top, var(--color-sage), var(--color-moss));
+    border-radius: 1px;
+  }
+
+  .sprout-leaf {
+    position: absolute;
+    width: 10px;
+    height: 6px;
+    border-radius: 0 80% 0 80%;
+    background: var(--color-moss);
+    opacity: 0.55;
+  }
+
+  .sprout-leaf--left {
+    top: 4px;
+    left: 5px;
+    transform: rotate(-30deg);
+  }
+
+  .sprout-leaf--right {
+    top: 8px;
+    right: 5px;
+    transform: rotate(150deg);
+  }
+
+  /* ---- Step content ---- */
+  .step-content {
+    flex: 1;
+    padding-top: var(--space-xs);
+  }
+
+  .step-content h3 {
+    font-size: 1.125rem;
+    color: var(--color-bark);
+    margin-bottom: var(--space-sm);
+  }
+
+  .step-content p {
+    color: var(--color-text-soft);
+    font-size: 0.9375rem;
+    line-height: 1.7;
+  }
+
+  @media (max-width: 480px) {
+    .process-steps::before {
+      display: none;
+    }
+
+    .process-step {
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .step-marker {
+      flex-direction: row;
+      width: auto;
+    }
+
+    .step-glyph {
+      margin-top: 0;
+    }
+  }
+</style>

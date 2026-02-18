@@ -1,0 +1,285 @@
+---
+
+---
+
+<section id="what-it-is" class="section what-section">
+  <div class="what-bg" aria-hidden="true">
+    <div class="bg-branch bg-branch--left"></div>
+    <div class="bg-branch bg-branch--right"></div>
+    <div class="bg-speckle bg-speckle--1"></div>
+    <div class="bg-speckle bg-speckle--2"></div>
+    <div class="bg-speckle bg-speckle--3"></div>
+  </div>
+
+  <div class="container container--narrow">
+    <div class="section-header text-center">
+      <h2>What is human composting?</h2>
+      <p class="section-subtitle">
+        Sometimes called <em>natural organic reduction</em>, human composting
+        gently transforms the body into nutrient-rich soil. It is one of the
+        oldest ideas made new again — returning to the earth, naturally.
+      </p>
+    </div>
+
+    <div class="info-grid">
+      <div class="info-card">
+        <div class="card-accent" aria-hidden="true"></div>
+        <div class="info-icon" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22c4-4 8-7.5 8-12a8 8 0 1 0-16 0c0 4.5 4 8 8 12z" />
+            <circle cx="12" cy="10" r="3" />
+          </svg>
+        </div>
+        <h3>Natural and gentle</h3>
+        <p>
+          The body is placed in a vessel with organic materials — wood chips,
+          straw, and alfalfa. Over the course of several weeks, natural
+          microbes do the quiet work of transformation, just as they do with
+          all living things in nature.
+        </p>
+      </div>
+
+      <div class="info-card">
+        <div class="card-accent" aria-hidden="true"></div>
+        <div class="info-icon" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2z" />
+            <path d="M12 6v6l4 2" />
+          </svg>
+        </div>
+        <h3>A meaningful timeline</h3>
+        <p>
+          The process typically takes 30 to 60 days. Families can take as much
+          time as they need to grieve and process, knowing their loved one is
+          being cared for with intention.
+        </p>
+      </div>
+
+      <div class="info-card">
+        <div class="card-accent" aria-hidden="true"></div>
+        <div class="info-icon" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75" />
+          </svg>
+        </div>
+        <h3>Living soil is the result</h3>
+        <p>
+          About one cubic yard of rich, clean soil is created — enough to
+          nourish a garden, plant a tree, or return to a piece of land that
+          held meaning. The soil is tested and safe.
+        </p>
+      </div>
+    </div>
+
+    <div class="gentle-note">
+      <div class="gentle-note-leaf" aria-hidden="true"></div>
+      <p>
+        <strong>A word of comfort:</strong> The process is handled with the
+        same care and reverence as any other form of after-death care. Your
+        loved one is treated with dignity at every step.
+      </p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .what-section {
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Background organic shapes */
+  .what-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .bg-branch {
+    position: absolute;
+    width: 200px;
+    height: 400px;
+    opacity: 0.04;
+  }
+
+  .bg-branch--left {
+    left: -40px;
+    top: 10%;
+    background:
+      radial-gradient(ellipse at 80% 30%, var(--color-forest) 0%, transparent 50%),
+      radial-gradient(ellipse at 60% 60%, var(--color-forest) 0%, transparent 45%),
+      radial-gradient(ellipse at 40% 80%, var(--color-forest) 0%, transparent 40%);
+    transform: rotate(-15deg);
+  }
+
+  .bg-branch--right {
+    right: -60px;
+    bottom: 5%;
+    background:
+      radial-gradient(ellipse at 20% 40%, var(--color-sage) 0%, transparent 50%),
+      radial-gradient(ellipse at 50% 70%, var(--color-sage) 0%, transparent 45%);
+    transform: rotate(20deg);
+  }
+
+  /* Soft floating speckles — organic texture */
+  .bg-speckle {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(30px);
+  }
+
+  .bg-speckle--1 {
+    width: 180px;
+    height: 180px;
+    top: 15%;
+    right: 10%;
+    background: rgba(168, 196, 154, 0.1);
+  }
+
+  .bg-speckle--2 {
+    width: 120px;
+    height: 120px;
+    bottom: 20%;
+    left: 8%;
+    background: rgba(196, 163, 90, 0.08);
+  }
+
+  .bg-speckle--3 {
+    width: 90px;
+    height: 90px;
+    top: 50%;
+    left: 50%;
+    background: rgba(168, 196, 154, 0.06);
+  }
+
+  /* Section header */
+  .section-header {
+    margin-bottom: var(--space-2xl);
+    position: relative;
+  }
+
+  .section-header h2 {
+    margin-bottom: var(--space-lg);
+  }
+
+  .section-subtitle {
+    color: var(--color-text-soft);
+    font-size: 1.125rem;
+    line-height: 1.8;
+    max-width: 36rem;
+    margin-inline: auto;
+  }
+
+  /* Cards with organic accent */
+  .info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: var(--space-xl);
+    margin-bottom: var(--space-2xl);
+  }
+
+  .info-card {
+    position: relative;
+    padding: var(--space-xl);
+    padding-top: calc(var(--space-xl) + 4px);
+    background-color: var(--color-white);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    transition: box-shadow var(--duration-normal) var(--ease-gentle),
+      transform var(--duration-normal) var(--ease-gentle);
+    overflow: hidden;
+  }
+
+  .info-card:hover {
+    box-shadow: 0 8px 30px rgba(61, 43, 31, 0.08);
+    transform: translateY(-2px);
+  }
+
+  /* Organic top accent — gradient bar that feels like moss on stone */
+  .card-accent {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(
+      90deg,
+      var(--color-fern) 0%,
+      var(--color-sage) 40%,
+      var(--color-golden) 100%
+    );
+    opacity: 0.6;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  }
+
+  .info-card:nth-child(2) .card-accent {
+    background: linear-gradient(
+      90deg,
+      var(--color-sage) 0%,
+      var(--color-fern) 50%,
+      var(--color-sprout) 100%
+    );
+  }
+
+  .info-card:nth-child(3) .card-accent {
+    background: linear-gradient(
+      90deg,
+      var(--color-golden) 0%,
+      var(--color-fern) 60%,
+      var(--color-moss) 100%
+    );
+  }
+
+  .info-icon {
+    color: var(--color-sage);
+    margin-bottom: var(--space-md);
+  }
+
+  .info-card h3 {
+    font-size: 1.125rem;
+    margin-bottom: var(--space-sm);
+    color: var(--color-bark);
+  }
+
+  .info-card p {
+    color: var(--color-text-soft);
+    font-size: 0.9375rem;
+    line-height: 1.7;
+  }
+
+  /* Gentle note with decorative leaf */
+  .gentle-note {
+    position: relative;
+    background-color: var(--color-mist);
+    border-left: 3px solid var(--color-sage);
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    padding: var(--space-lg) var(--space-xl);
+    overflow: hidden;
+  }
+
+  .gentle-note-leaf {
+    position: absolute;
+    right: -10px;
+    top: -10px;
+    width: 80px;
+    height: 80px;
+    border-radius: 0 60% 0 60%;
+    background: linear-gradient(
+      135deg,
+      rgba(168, 196, 154, 0.15),
+      rgba(168, 196, 154, 0.03)
+    );
+    transform: rotate(15deg);
+  }
+
+  .gentle-note p {
+    color: var(--color-text-soft);
+    font-size: 0.9375rem;
+    max-width: none;
+    position: relative;
+  }
+
+  .gentle-note strong {
+    color: var(--color-forest);
+  }
+</style>

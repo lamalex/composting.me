@@ -1,0 +1,430 @@
+---
+
+---
+
+<section class="hero">
+  <!-- Layered organic background shapes -->
+  <div class="hero-scenery" aria-hidden="true">
+    <div class="scenery-blob scenery-blob--1"></div>
+    <div class="scenery-blob scenery-blob--2"></div>
+    <div class="scenery-blob scenery-blob--3"></div>
+    <div class="scenery-rays"></div>
+    <div class="scenery-particles">
+      <span class="particle particle--1"></span>
+      <span class="particle particle--2"></span>
+      <span class="particle particle--3"></span>
+      <span class="particle particle--4"></span>
+      <span class="particle particle--5"></span>
+      <span class="particle particle--6"></span>
+      <span class="particle particle--7"></span>
+    </div>
+    <div class="scenery-horizon"></div>
+    <div class="scenery-tree">
+      <div class="tree-trunk"></div>
+      <div class="tree-canopy"></div>
+      <div class="tree-canopy tree-canopy--2"></div>
+      <div class="tree-canopy tree-canopy--3"></div>
+    </div>
+    <div class="scenery-ground">
+      <div class="ground-hill ground-hill--1"></div>
+      <div class="ground-hill ground-hill--2"></div>
+      <div class="ground-hill ground-hill--3"></div>
+    </div>
+  </div>
+
+  <div class="container hero-inner">
+    <div class="hero-content">
+      <p class="hero-prelude">A gentler path forward</p>
+      <h1 class="hero-title">
+        Return to the earth<br />that gave you life
+      </h1>
+      <p class="hero-body">
+        Human composting is a natural, meaningful way to care for our bodies
+        after death. If you or someone you love is exploring end-of-life
+        options, you're not alone in seeking something that honors both the
+        person and the planet.
+      </p>
+      <div class="hero-actions">
+        <a href="#what-it-is" class="btn btn--primary">Learn how it works</a>
+        <a href="#availability" class="btn btn--secondary">Check your state</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-fade" aria-hidden="true"></div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 90vh;
+    display: flex;
+    align-items: center;
+    background: linear-gradient(
+      175deg,
+      var(--color-mist) 0%,
+      var(--color-sprout) 25%,
+      var(--color-bg-warm) 65%,
+      var(--color-cream) 100%
+    );
+    overflow: hidden;
+  }
+
+  /* ---- Scenery layer ---- */
+  .hero-scenery {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  /* Soft organic blobs — atmospheric depth */
+  .scenery-blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(60px);
+  }
+
+  .scenery-blob--1 {
+    width: 500px;
+    height: 500px;
+    right: -5%;
+    top: 5%;
+    background: radial-gradient(
+      circle,
+      rgba(168, 196, 154, 0.35) 0%,
+      rgba(168, 196, 154, 0.1) 50%,
+      transparent 70%
+    );
+    animation: drift-slow 20s ease-in-out infinite alternate;
+  }
+
+  .scenery-blob--2 {
+    width: 350px;
+    height: 350px;
+    right: 15%;
+    bottom: 15%;
+    background: radial-gradient(
+      circle,
+      rgba(196, 163, 90, 0.2) 0%,
+      rgba(196, 163, 90, 0.05) 50%,
+      transparent 70%
+    );
+    animation: drift-slow 25s ease-in-out 3s infinite alternate-reverse;
+  }
+
+  .scenery-blob--3 {
+    width: 250px;
+    height: 250px;
+    left: 20%;
+    top: 60%;
+    background: radial-gradient(
+      circle,
+      rgba(74, 124, 52, 0.12) 0%,
+      transparent 60%
+    );
+    animation: drift-slow 18s ease-in-out 1s infinite alternate;
+  }
+
+  /* Light rays — warm morning light */
+  .scenery-rays {
+    position: absolute;
+    top: -20%;
+    right: 10%;
+    width: 600px;
+    height: 700px;
+    background: conic-gradient(
+      from 200deg at 50% 0%,
+      transparent 0deg,
+      rgba(196, 163, 90, 0.06) 10deg,
+      transparent 25deg,
+      rgba(196, 163, 90, 0.04) 35deg,
+      transparent 50deg,
+      rgba(196, 163, 90, 0.05) 60deg,
+      transparent 75deg,
+      rgba(196, 163, 90, 0.03) 85deg,
+      transparent 100deg,
+      transparent 360deg
+    );
+    opacity: 0.8;
+  }
+
+  /* Floating particles — pollen/spores */
+  .scenery-particles {
+    position: absolute;
+    inset: 0;
+  }
+
+  .particle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(196, 163, 90, 0.4);
+    animation: float-up linear infinite;
+  }
+
+  .particle--1 { width: 4px; height: 4px; right: 20%; bottom: 30%; animation-duration: 12s; animation-delay: 0s; }
+  .particle--2 { width: 3px; height: 3px; right: 35%; bottom: 20%; animation-duration: 15s; animation-delay: 2s; }
+  .particle--3 { width: 5px; height: 5px; right: 25%; bottom: 45%; animation-duration: 18s; animation-delay: 5s; }
+  .particle--4 { width: 3px; height: 3px; right: 45%; bottom: 35%; animation-duration: 14s; animation-delay: 8s; }
+  .particle--5 { width: 4px; height: 4px; right: 15%; bottom: 50%; animation-duration: 16s; animation-delay: 3s; }
+  .particle--6 { width: 2px; height: 2px; right: 30%; bottom: 15%; animation-duration: 20s; animation-delay: 7s; }
+  .particle--7 { width: 3px; height: 3px; right: 50%; bottom: 25%; animation-duration: 13s; animation-delay: 10s; }
+
+  /* Tree silhouette — right side */
+  .scenery-tree {
+    position: absolute;
+    right: 8%;
+    bottom: 0;
+  }
+
+  .tree-trunk {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 12px;
+    height: 180px;
+    background: linear-gradient(
+      to top,
+      rgba(92, 64, 51, 0.15),
+      rgba(92, 64, 51, 0.06)
+    );
+    border-radius: 6px 6px 2px 2px;
+  }
+
+  .tree-canopy {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(
+      ellipse,
+      rgba(74, 124, 52, 0.12) 0%,
+      rgba(74, 124, 52, 0.04) 60%,
+      transparent 75%
+    );
+  }
+
+  .tree-canopy:first-of-type {
+    width: 200px;
+    height: 200px;
+    bottom: 150px;
+    left: -90px;
+  }
+
+  .tree-canopy--2 {
+    width: 160px;
+    height: 160px;
+    bottom: 200px;
+    left: -50px;
+  }
+
+  .tree-canopy--3 {
+    width: 140px;
+    height: 140px;
+    bottom: 170px;
+    left: -30px;
+  }
+
+  /* Rolling ground hills */
+  .scenery-ground {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 180px;
+  }
+
+  .ground-hill {
+    position: absolute;
+    bottom: 0;
+    border-radius: 50% 50% 0 0;
+  }
+
+  .ground-hill--1 {
+    width: 120%;
+    height: 100px;
+    left: -10%;
+    background: linear-gradient(
+      to top,
+      rgba(168, 196, 154, 0.15),
+      rgba(168, 196, 154, 0.03)
+    );
+  }
+
+  .ground-hill--2 {
+    width: 80%;
+    height: 70px;
+    right: -10%;
+    background: linear-gradient(
+      to top,
+      rgba(122, 158, 109, 0.12),
+      transparent
+    );
+  }
+
+  .ground-hill--3 {
+    width: 60%;
+    height: 50px;
+    left: 20%;
+    background: linear-gradient(
+      to top,
+      rgba(212, 197, 178, 0.15),
+      transparent
+    );
+  }
+
+  /* Horizon glow */
+  .scenery-horizon {
+    position: absolute;
+    bottom: 10%;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(
+      to right,
+      transparent 10%,
+      rgba(196, 163, 90, 0.12) 30%,
+      rgba(196, 163, 90, 0.18) 50%,
+      rgba(196, 163, 90, 0.12) 70%,
+      transparent 90%
+    );
+    filter: blur(4px);
+  }
+
+  /* ---- Animations ---- */
+  @keyframes drift-slow {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(20px, -15px) scale(1.05); }
+  }
+
+  @keyframes float-up {
+    0% {
+      transform: translateY(0) translateX(0) scale(1);
+      opacity: 0;
+    }
+    10% {
+      opacity: 0.6;
+    }
+    90% {
+      opacity: 0.3;
+    }
+    100% {
+      transform: translateY(-250px) translateX(30px) scale(0.5);
+      opacity: 0;
+    }
+  }
+
+  /* ---- Content ---- */
+  .hero-inner {
+    position: relative;
+    z-index: 1;
+    padding-block: var(--space-3xl);
+  }
+
+  .hero-content {
+    max-width: 40rem;
+  }
+
+  .hero-prelude {
+    font-family: var(--font-ui);
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--color-moss);
+    margin-bottom: var(--space-md);
+  }
+
+  .hero-title {
+    font-size: clamp(2.25rem, 5vw + 1rem, 3.75rem);
+    line-height: 1.15;
+    color: var(--color-soil);
+    margin-bottom: var(--space-xl);
+    font-weight: 400;
+  }
+
+  .hero-body {
+    font-size: clamp(1.0625rem, 1.5vw, 1.1875rem);
+    color: var(--color-text-soft);
+    line-height: 1.8;
+    margin-bottom: var(--space-xl);
+    max-width: 36rem;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-md);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.8rem 1.75rem;
+    border-radius: var(--radius-lg);
+    font-family: var(--font-ui);
+    font-size: 0.9375rem;
+    text-decoration: none;
+    transition: all var(--duration-normal) var(--ease-gentle);
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn--primary {
+    background-color: var(--color-moss);
+    color: var(--color-white);
+  }
+
+  .btn--primary:hover {
+    background-color: var(--color-forest);
+    color: var(--color-white);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(45, 80, 22, 0.2);
+  }
+
+  .btn--secondary {
+    background-color: transparent;
+    color: var(--color-moss);
+    border: 1px solid var(--color-sage);
+  }
+
+  .btn--secondary:hover {
+    background-color: var(--color-mist);
+    color: var(--color-forest);
+    border-color: var(--color-moss);
+  }
+
+  .hero-fade {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 8rem;
+    background: linear-gradient(to bottom, transparent, var(--color-cream));
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  @media (max-width: 768px) {
+    .hero {
+      min-height: 75vh;
+    }
+
+    .hero-title br {
+      display: none;
+    }
+
+    .scenery-tree {
+      right: 2%;
+      transform: scale(0.7);
+      transform-origin: bottom right;
+    }
+
+    .scenery-blob--1 {
+      width: 300px;
+      height: 300px;
+    }
+
+    .scenery-rays {
+      width: 350px;
+      height: 450px;
+    }
+  }
+</style>

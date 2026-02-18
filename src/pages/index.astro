@@ -1,0 +1,40 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import Hero from "../components/Hero.astro";
+import WhatItIs from "../components/WhatItIs.astro";
+import TheProcess from "../components/TheProcess.astro";
+import WhyThisPath from "../components/WhyThisPath.astro";
+import Availability from "../components/Availability.astro";
+import FAQ from "../components/FAQ.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+---
+
+<BaseLayout
+  title="Composting.me — A Natural Return to the Earth"
+  description="Learn about human composting, a gentle and sustainable alternative to burial and cremation. Find out if it's available in your state and explore this meaningful end-of-life option."
+>
+  <SiteHeader slot="header" />
+
+  <Hero />
+
+  <div class="leaf-divider" aria-hidden="true">
+    <div class="leaf-divider-icon"></div>
+  </div>
+
+  <WhatItIs />
+
+  <TheProcess />
+
+  <div class="leaf-divider" aria-hidden="true">
+    <div class="leaf-divider-icon"></div>
+  </div>
+
+  <WhyThisPath />
+
+  <Availability />
+
+  <FAQ />
+
+  <SiteFooter slot="footer" />
+</BaseLayout>

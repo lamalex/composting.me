@@ -1,0 +1,169 @@
+---
+const faqs = [
+  {
+    question: "Is human composting safe?",
+    answer:
+      "Yes. The process is carefully monitored and reaches temperatures above 131\u00b0F (55\u00b0C), which eliminates pathogens and ensures the resulting soil is safe and clean. The soil is tested before it is returned to families. The same thermophilic process occurs naturally in forests and ecosystems all over the world.",
+  },
+  {
+    question: "What happens to medical implants, like pacemakers or joint replacements?",
+    answer:
+      "Metal implants such as hip or knee replacements, pacemakers, and dental work are carefully removed during the screening phase after the composting process is complete. They are recycled when possible.",
+  },
+  {
+    question: "Can I still have a funeral or memorial service?",
+    answer:
+      "Absolutely. Human composting does not replace the rituals of grieving. Many families hold memorial services, celebrations of life, or laying-in ceremonies at the facility itself. The process gives families time and space to gather and remember.",
+  },
+  {
+    question: "What does the soil look like?",
+    answer:
+      "The finished soil looks and feels like rich, dark garden soil. It has a pleasant, earthy smell. It is nutrient-dense and wonderful for growing plants, trees, and flowers.",
+  },
+  {
+    question: "How much does it cost?",
+    answer:
+      "Costs typically range from $5,000 to $7,000, depending on the provider and location. This is generally comparable to cremation with a service, and often less expensive than a traditional burial with casket, vault, and cemetery plot.",
+  },
+  {
+    question: "What if it's not legal in my state?",
+    answer:
+      "Some providers can serve families across state lines. For example, a provider in Washington state may be able to work with families in neighboring states. Additionally, advocacy organizations are working in many states to introduce legislation. Reaching out to your representatives is one of the most effective ways to help.",
+  },
+  {
+    question: "Can I pre-plan or pre-pay for human composting?",
+    answer:
+      "Yes. Most providers offer pre-planning options, similar to pre-planning a traditional funeral. This can bring peace of mind and reduce the burden on loved ones during a difficult time.",
+  },
+  {
+    question: "Is this the same as a 'green burial'?",
+    answer:
+      "They share a similar philosophy but are different practices. A green burial places the unembalmed body directly in the earth, often in a biodegradable shroud or casket, in a designated natural burial ground. Human composting transforms the body into soil through a managed process in a facility. Both honor the return to nature.",
+  },
+  {
+    question: "Are there religious considerations?",
+    answer:
+      "This is a deeply personal question. Some faith traditions have embraced human composting as aligned with beliefs about returning to the earth. Others may have specific requirements for after-death care. We encourage you to discuss this with your faith community or spiritual advisor if it is important to you.",
+  },
+];
+---
+
+<section id="faq" class="section section--warm">
+  <div class="container container--narrow">
+    <div class="section-header text-center">
+      <h2>Common questions</h2>
+      <p class="section-subtitle">
+        We understand you may have questions. Here are some of the most common
+        ones we hear from people exploring this option.
+      </p>
+    </div>
+
+    <div class="faq-list">
+      {
+        faqs.map((faq, i) => (
+          <details class="faq-item" id={`faq-${i}`}>
+            <summary class="faq-question">
+              <span>{faq.question}</span>
+              <svg
+                class="faq-chevron"
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </summary>
+            <div class="faq-answer">
+              <p>{faq.answer}</p>
+            </div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-header {
+    margin-bottom: var(--space-2xl);
+  }
+
+  .section-header h2 {
+    margin-bottom: var(--space-lg);
+  }
+
+  .section-subtitle {
+    color: var(--color-text-soft);
+    font-size: 1.125rem;
+    line-height: 1.8;
+    max-width: 32rem;
+    margin-inline: auto;
+  }
+
+  .faq-list {
+    max-width: 38rem;
+    margin-inline: auto;
+  }
+
+  .faq-item {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .faq-item:first-child {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .faq-question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-md);
+    padding: var(--space-lg) 0;
+    cursor: pointer;
+    list-style: none;
+    font-family: var(--font-heading);
+    font-size: 1.0625rem;
+    font-weight: 400;
+    color: var(--color-bark);
+    transition: color var(--duration-normal) var(--ease-gentle);
+  }
+
+  .faq-question::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq-question::marker {
+    content: "";
+  }
+
+  .faq-question:hover {
+    color: var(--color-accent);
+  }
+
+  .faq-chevron {
+    flex-shrink: 0;
+    color: var(--color-clay);
+    transition: transform var(--duration-normal) var(--ease-gentle);
+  }
+
+  .faq-item[open] .faq-chevron {
+    transform: rotate(180deg);
+  }
+
+  .faq-answer {
+    padding-bottom: var(--space-lg);
+  }
+
+  .faq-answer p {
+    color: var(--color-text-soft);
+    font-size: 0.9375rem;
+    line-height: 1.7;
+    max-width: none;
+  }
+</style>
