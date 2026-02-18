@@ -1,0 +1,14 @@
+---
+/**
+ * Client-side analytics component.
+ *
+ * Events are collected in the browser and sent to /api/ingest,
+ * which proxies them to Axiom server-side. No secrets are exposed
+ * to the client.
+ */
+---
+
+<script>
+  import { initAnalytics } from "../lib/analytics";
+  initAnalytics();
+</script>
